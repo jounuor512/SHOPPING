@@ -23,12 +23,12 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _login() {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
-    if (_formkey.currentState!.validate()) {
-      Navigator.pushReplacement(
+      if (_formkey.currentState!.validate()) {
+      ScaffoldMessenger.of(
         context,
+      ).showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
+
+      Navigator.pop(context,
         MaterialPageRoute(builder: (context) => HomeScreen()),
       );
     }
@@ -109,7 +109,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 // Password + eye
                 TextFormField(
                   validator: (value) {
-                    if (value == null || value.isEmpty) return 'invalid email';
+                    if (value == null || value.isEmpty) return 'invalid password';
                     return null;
                   },
                   controller: pass,

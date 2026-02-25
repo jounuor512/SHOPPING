@@ -11,26 +11,27 @@ class SignupScreen extends StatefulWidget {
 class _SignupScreenState extends State<SignupScreen> {
   final name = TextEditingController();
   final email = TextEditingController();
-  final pass  = TextEditingController();
+  final pass = TextEditingController();
   bool obscure = true;
   final _formkey = GlobalKey<FormState>();
 
   @override
   void dispose() {
-    name.dispose(); email.dispose(); pass.dispose();
+    name.dispose();
+    email.dispose();
+    pass.dispose();
     super.dispose();
   }
 
   void _signup() {
-    // TODO: هنا ممكن ترجّع Login أو تروح Home حسب سيناريوك
- ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
     if (_formkey.currentState!.validate()) {
-      Navigator.pop(
+      ScaffoldMessenger.of(
         context,
-      );
-    }  }
+      ).showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
+
+      Navigator.pop(context);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +39,8 @@ class _SignupScreenState extends State<SignupScreen> {
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topLeft, end: Alignment.bottomRight,
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
             colors: [Color(0xFFFDFEFF), Color(0xFFF6F7FB)],
           ),
         ),
@@ -51,23 +53,33 @@ class _SignupScreenState extends State<SignupScreen> {
                 // AppBar بسيط (menu + settings)
                 Row(
                   children: [
-                    IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.menu_rounded)),
+                    IconButton(
+                      onPressed: () => Navigator.pop(context),
+                      icon: const Icon(Icons.menu_rounded),
+                    ),
                     const Spacer(),
-                    IconButton(onPressed: () {}, icon: const Icon(Icons.settings_outlined)),
+                    IconButton(
+                      onPressed: () {},
+                      icon: const Icon(Icons.settings_outlined),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 6),
-            
+
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 8.0),
-                  child: Text('Signup', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+                  child: Text(
+                    'Signup',
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+                  ),
                 ),
-            
-TextFormField(
+
+                TextFormField(
                   validator: (value) {
-                    if (value == null || value.isEmpty) return 'invalid email';
+                    if (value == null || value.isEmpty) return 'invalid data';
                     return null;
-                  },                  controller: name,
+                  },
+                  controller: name,
                   textCapitalization: TextCapitalization.words,
                   decoration: const InputDecoration(
                     labelText: 'Your Name',
@@ -75,12 +87,13 @@ TextFormField(
                   ),
                 ),
                 const SizedBox(height: 12),
-            
-TextFormField(
+
+                TextFormField(
                   validator: (value) {
                     if (value == null || value.isEmpty) return 'invalid email';
                     return null;
-                  },                  controller: email,
+                  },
+                  controller: email,
                   keyboardType: TextInputType.emailAddress,
                   decoration: const InputDecoration(
                     labelText: 'Email',
@@ -88,12 +101,14 @@ TextFormField(
                   ),
                 ),
                 const SizedBox(height: 12),
-            
-TextFormField(
+
+                TextFormField(
                   validator: (value) {
-                    if (value == null || value.isEmpty) return 'invalid email';
+                    if (value == null || value.isEmpty)
+                      return 'invalid password';
                     return null;
-                  },                  controller: pass,
+                  },
+                  controller: pass,
                   obscureText: obscure,
                   decoration: InputDecoration(
                     labelText: 'Password',
@@ -109,7 +124,7 @@ TextFormField(
                   ),
                 ),
                 const SizedBox(height: 18),
-            
+
                 SizedBox(
                   height: 48,
                   child: FilledButton(
@@ -122,7 +137,7 @@ TextFormField(
                   ),
                 ),
                 const SizedBox(height: 10),
-            
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -131,11 +146,18 @@ TextFormField(
                       onTap: () {
                         Navigator.pushReplacement(
                           context,
-                          MaterialPageRoute(builder: (_) => const LoginScreen()),
+                          MaterialPageRoute(
+                            builder: (_) => const LoginScreen(),
+                          ),
                         );
                       },
-                      child: const Text('Login',
-                          style: TextStyle(color: Color(0xFF8A8DFF), fontWeight: FontWeight.w600)),
+                      child: const Text(
+                        'Login',
+                        style: TextStyle(
+                          color: Color(0xFF8A8DFF),
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                     ),
                   ],
                 ),
